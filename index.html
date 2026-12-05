@@ -122,6 +122,55 @@ summary{cursor:pointer;color:var(--gold);min-height:32px}
 .acbox div small{color:var(--muted);font-size:12px;white-space:nowrap}
 .acbox div.on,.acbox div:hover{background:#3a3220;color:var(--gold)}
 .acbox b{color:var(--gold);font-weight:600}
+
+/* ===== kolorowy motyw ===== */
+:root{--cB:#4fd18b;--cA:#4ea8ff;--cE:#b37bff;--cM:#ff6f5e;--cyan:#3fd0e0;--pink:#ff7ac6;--orange:#ff9f43;--teal:#2ec4b6;--blue:#5b8cff;--bg:#11141b;--panel:#1b2029;--panel2:#232a35;--line:#323c4b}
+body{background:radial-gradient(1200px 600px at 10% -10%,#2a1f4a55,transparent 60%),radial-gradient(900px 500px at 100% 0%,#0e3b4a55,transparent 60%),radial-gradient(800px 600px at 50% 110%,#3a1f2a44,transparent 60%),var(--bg);background-attachment:fixed}
+h1{background:linear-gradient(90deg,#ffd36e,#ff9f43 40%,#ff6f9e 75%,#b37bff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.panel{background:linear-gradient(180deg,#1f2531,#1a1f28);border:1px solid #2f3a4a;box-shadow:0 10px 30px #0006,inset 0 1px 0 #ffffff0d;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink),var(--cE),var(--cA))}
+.tali{background:linear-gradient(135deg,#1d1a12,#15181f 60%);border-color:#6b5524;box-shadow:0 6px 20px #0005}
+.etali{background:linear-gradient(135deg,#221836,#15181f 60%);border-color:#5a3b8a}
+/* kafelki statystyk */
+.stat{position:relative;overflow:hidden;border:1px solid #2f3a4a;background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 22%,#1b2029),#1b2029 70%);box-shadow:0 6px 18px #0004}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc)}
+.stat b{color:color-mix(in srgb,var(--sc) 70%,#fff)}
+.stats .stat:nth-child(1){--sc:var(--teal)}.stats .stat:nth-child(2){--sc:var(--blue)}.stats .stat:nth-child(3){--sc:var(--gold)}.stats .stat:nth-child(4){--sc:var(--orange)}.stats .stat:nth-child(5){--sc:var(--cB)}.stats .stat:nth-child(6){--sc:var(--cyan)}.stats .stat:nth-child(7){--sc:var(--pink)}.stats .stat:nth-child(8){--sc:var(--cE)}
+.stat .plus{color:var(--ok)}.stat .minus{color:var(--bad)}
+/* przyciski */
+.btn.main,.seg button[aria-pressed=true],.tabs button[aria-selected=true]{background:linear-gradient(135deg,#ffd36e,#ff9f43);border-color:#ffb85c;color:#2a1600;box-shadow:0 4px 14px #ff9f4333}
+.btn:hover,.seg button:hover,.tabs button:hover,.chip:hover{filter:brightness(1.15)}
+.tabs button{background:#232a35}
+.tabs button[data-v="mons"][aria-selected=true]{background:linear-gradient(135deg,#7dd3fc,#4ea8ff);border-color:#7dd3fc;color:#04182b}
+.tabs button[data-v="days"][aria-selected=true]{background:linear-gradient(135deg,#86efac,#4fd18b);border-color:#86efac;color:#052b14}
+.tabs button[data-v="tier"][aria-selected=true]{background:linear-gradient(135deg,#f9a8d4,#ff7ac6);border-color:#f9a8d4;color:#2b0518}
+.tabs button[data-v="pick"][aria-selected=true]{background:linear-gradient(135deg,#d8b4fe,#b37bff);border-color:#d8b4fe;color:#1b0636}
+/* trudności */
+[data-d="Beginner"],[data-hd="Beginner"],[data-dv="Beginner"]{--dc:var(--cB)}[data-d="Adept"],[data-hd="Adept"],[data-dv="Adept"]{--dc:var(--cA)}[data-d="Expert"],[data-hd="Expert"],[data-dv="Expert"]{--dc:var(--cE)}[data-d="Master"],[data-hd="Master"],[data-dv="Master"]{--dc:var(--cM)}
+.seg button[data-d],.seg button[data-hd],.seg button[data-dv]{border-color:color-mix(in srgb,var(--dc,var(--line)) 55%,var(--line));color:color-mix(in srgb,var(--dc,var(--ink)) 60%,#fff)}
+.seg button[data-d][aria-pressed=true],.seg button[data-hd][aria-pressed=true],.seg button[data-dv][aria-pressed=true]{background:var(--dc,var(--gold));border-color:var(--dc,var(--gold));color:#0c0f14;box-shadow:0 4px 14px color-mix(in srgb,var(--dc,var(--gold)) 35%,transparent)}
+.seg button[data-hd=""][aria-pressed=true],.seg button[data-dv=""][aria-pressed=true]{background:linear-gradient(135deg,#ffd36e,#ff9f43);color:#2a1600}
+.seg button[data-t="Silver"][aria-pressed=true]{background:linear-gradient(135deg,#f1f5f9,#a8b3c2);color:#111;border-color:#cbd5e1}
+.seg button[data-t="Gold"][aria-pressed=true]{background:linear-gradient(135deg,#ffe08a,#e0a82e);color:#2a1600;border-color:#ffd36e}
+.seg button[data-t="Platinum"][aria-pressed=true]{background:linear-gradient(135deg,#e0fbff,#7dd3fc);color:#062030;border-color:#bae6fd}
+.seg button[data-e="1"][aria-pressed=true]{background:linear-gradient(135deg,#d8b4fe,#9b5de5);color:#160530;border-color:#c084fc}
+.dpill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--dc) 20%,transparent);color:color-mix(in srgb,var(--dc) 80%,#fff);border:1px solid color-mix(in srgb,var(--dc) 50%,transparent)}
+.dpill.d-Beginner{--dc:var(--cB)}.dpill.d-Adept{--dc:var(--cA)}.dpill.d-Expert{--dc:var(--cE)}.dpill.d-Master{--dc:var(--cM)}.dpill.d-{--dc:#888}
+/* tabela historii */
+table.hist tbody tr td.act{border-left:3px solid var(--rc,transparent)}
+tr.r-Beginner{--rc:var(--cB)}tr.r-Adept{--rc:var(--cA)}tr.r-Expert{--rc:var(--cE)}tr.r-Master{--rc:var(--cM)}
+table.hist tbody tr:not(.dayrow):hover td{background:#2a3242}
+tr.dayrow td{background:linear-gradient(90deg,#3a2c12,#1c1f27 45%)!important;border-top:2px solid #b8862e}
+tr.dayrow b{color:#ffd36e}
+tr.grp td{background:#222b39}
+tr.sub td{background:#181d26}
+table.hist td.xt{color:#7fe3ee}table.hist td.xr{color:#ffa8dc}table.hist td.xh{color:#c7b3ff;font-weight:600}
+.stack thead th{color:#c9c2b0;background:#1a1f29}
+a,.btn.link{color:#ffc65c}
+input,select,textarea{background:#141922;border-color:#344052}
+input:focus,select:focus,textarea:focus{outline:2px solid #ff9f43;border-color:#ff9f43}
+.tag.t-Silver{background:linear-gradient(135deg,#f1f5f9,#a8b3c2);color:#111}.tag.t-Gold{background:linear-gradient(135deg,#ffe08a,#e0a82e);color:#2a1600}.tag.t-Platinum{background:linear-gradient(135deg,#e0fbff,#7dd3fc);color:#062030}.tag.t-Elite{background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff}
+.toast{background:linear-gradient(135deg,#2a3242,#1f2531);border-color:#ff9f43}
 </style>
 <script>(()=>{let q=false;const lab=()=>{q=false;const hc=new Map();for(const c of document.querySelectorAll('.stack td:not([data-l])')){const t=c.closest('table');let hs=hc.get(t);if(!hs){hs=[...t.rows[0].cells].flatMap(x=>Array(x.colSpan).fill(x.textContent));hc.set(t,hs)}let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=hs[i]||''}};new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(lab)}}).observe(document,{childList:true,subtree:true})})()</script>
 </head>
@@ -432,12 +481,12 @@ function renderView(){document.querySelectorAll('[data-v]').forEach(b=>b.setAttr
  if(view==='hist'){const all=tasks.slice(),hopts=[['','Wszystkie'],['Beginner','Beginner'],['Adept','Adept'],['Expert','Expert'],['Master','Master']];const l=all.filter(t=>!hdiff||(t.diff||'')===hdiff).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
   const sm=v=>v?'<small class="sub2">'+v+'</small>':'';const tags=(tr,el)=>(tr&&tr!=='Normal'?' '+tierTag(tr):'')+(el?' <span class="tag t-Elite">E</span>':'');
   const xr=t=>(anMob(t.an)&&anMob(t.an).xp?'':(huntXp(t)!=null?'~':''))+fx(huntXp(t));
-  const row=(t,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td class="act"><div class="actions"><button class="btn small icon" title="Edytuj" aria-label="Edytuj" data-edit="'+esc(t.id)+'">✎</button><button class="btn small icon" title="Usuń" aria-label="Usuń" data-del="'+esc(t.id)+'">✕</button></div></td><td><button class="btn link" data-open="'+esc(t.monster)+'">'+esc(t.monster)+'</button>'+sm(esc(t.spot||''))+'</td><td>'+esc(t.diff||'–')+tags(t.tier,t.elite)+'</td><td class="n">'+esc(t.count??'–')+'</td><td class="n">'+fmtMin(num(t.minutes))+sm(pace(t)!=null?pace(t)+'/h':'')+'</td><td class="n">'+esc(t.points??'–')+epTag(epOf(t))+'</td><td class="n">'+(rewIsEst(t)&&rewXp(t)!=null?'~':'')+fx(rewXp(t))+'</td><td class="n" title="'+(anMob(t.an)&&anMob(t.an).xp?'zabite moby z analizera × exp z Tibiopedii (raw)':'ilość × bazowy exp moba (raw)')+'">'+xr(t)+'</td><td class="n">'+fx(xph(t))+'</td><td class="n">'+(t.an&&t.an.bal!=null?sgn(t.an.bal):'–')+'</td></tr>';
+  const row=(t,cls)=>'<tr class="r-'+esc(t.diff||'')+(cls?' '+cls:'')+'"><td class="act"><div class="actions"><button class="btn small icon" title="Edytuj" aria-label="Edytuj" data-edit="'+esc(t.id)+'">✎</button><button class="btn small icon" title="Usuń" aria-label="Usuń" data-del="'+esc(t.id)+'">✕</button></div></td><td><button class="btn link" data-open="'+esc(t.monster)+'">'+esc(t.monster)+'</button>'+sm(esc(t.spot||''))+'</td><td><span class="dpill d-'+esc(t.diff||'')+'">'+esc(t.diff||'–')+'</span>'+tags(t.tier,t.elite)+'</td><td class="n">'+esc(t.count??'–')+'</td><td class="n">'+fmtMin(num(t.minutes))+sm(pace(t)!=null?pace(t)+'/h':'')+'</td><td class="n">'+esc(t.points??'–')+epTag(epOf(t))+'</td><td class="n xt">'+(rewIsEst(t)&&rewXp(t)!=null?'~':'')+fx(rewXp(t))+'</td><td class="n xr" title="'+(anMob(t.an)&&anMob(t.an).xp?'zabite moby z analizera × exp z Tibiopedii (raw)':'ilość × bazowy exp moba (raw)')+'">'+xr(t)+'</td><td class="n xh">'+fx(xph(t))+'</td><td class="n">'+(t.an&&t.an.bal!=null?sgn(t.an.bal):'–')+'</td></tr>';
   const gs=[],gm={};l.forEach(t=>{const k=(t.date||'')+'|'+slug(t.monster||'')+'|'+(t.diff||'');if(!gm[k]){gm[k]={k,l:[]};gs.push(gm[k])}gm[k].l.push(t)});
   const grow=g=>{const L=g.l,f=L[0],open=openG.has(g.k),tm=L.filter(t=>num(t.minutes)!=null),mm=tm.reduce((x,t)=>x+t.minutes,0),pk=tm.filter(t=>num(t.count)&&t.minutes>0),pc=pk.reduce((x,t)=>x+t.count,0),pmm=pk.reduce((x,t)=>x+t.minutes,0),
     xpt=sumOf(L,totXp),xm=L.filter(t=>totXp(t)!=null&&num(t.minutes)>0),xmm=xm.reduce((x,t)=>x+t.minutes,0),bal=L.filter(t=>t.an&&t.an.bal!=null),
     tiers={};L.forEach(t=>{const k=(t.tier||'')+(t.elite?' Elite':'');tiers[k]=(tiers[k]||0)+1}),spots=[...new Set(L.map(t=>t.spot).filter(Boolean))];
-   const ep=sumOf(L,epOf);return '<tr class="grp'+(open?' open':'')+'" data-gk="'+esc(g.k)+'"><td class="act"><button class="btn small icon" data-g="'+esc(g.k)+'" title="'+(open?'Zwiń':'Pokaż wszystkie runy')+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button></td><td><button class="btn link" data-open="'+esc(f.monster)+'">'+esc(f.monster)+'</button> <span class="cnt">×'+L.length+'</span>'+sm(esc(spots.join(', ')))+'</td><td>'+esc(f.diff||'–')+Object.entries(tiers).map(([k,c])=>{const [tr,el]=k.split(' ');const tg=tags(tr,el);return tg?tg+(c>1?'<small class="cnt">×'+c+'</small>':''):''}).join('')+'</td><td class="n">'+(sumOf(L,t=>num(t.count))??'–')+'</td><td class="n" title="łącznie '+fmtMin(tm.length?mm:null)+'">śr. '+fmtMin(tm.length?mm/tm.length:null)+sm(pmm?Math.round(pc/pmm*60)+'/h':'')+'</td><td class="n">'+(sumOf(L,t=>num(t.points))??'–')+epTag(ep)+'</td><td class="n">'+fx(sumOf(L,rewXp))+'</td><td class="n">'+fx(sumOf(L,huntXp))+'</td><td class="n">'+fx(xmm?xm.reduce((x,t)=>x+totXp(t),0)/xmm*60:null)+'</td><td class="n">'+(bal.length?sgn(bal.reduce((x,t)=>x+t.an.bal,0)):'–')+'</td></tr>'+(open?L.map(t=>row(t,'sub')).join(''):'')};
+   const ep=sumOf(L,epOf);return '<tr class="r-'+esc(f.diff||'')+' grp'+(open?' open':'')+'" data-gk="'+esc(g.k)+'"><td class="act"><button class="btn small icon" data-g="'+esc(g.k)+'" title="'+(open?'Zwiń':'Pokaż wszystkie runy')+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button></td><td><button class="btn link" data-open="'+esc(f.monster)+'">'+esc(f.monster)+'</button> <span class="cnt">×'+L.length+'</span>'+sm(esc(spots.join(', ')))+'</td><td><span class="dpill d-'+esc(f.diff||'')+'">'+esc(f.diff||'–')+'</span>'+Object.entries(tiers).map(([k,c])=>{const [tr,el]=k.split(' ');const tg=tags(tr,el);return tg?tg+(c>1?'<small class="cnt">×'+c+'</small>':''):''}).join('')+'</td><td class="n">'+(sumOf(L,t=>num(t.count))??'–')+'</td><td class="n" title="łącznie '+fmtMin(tm.length?mm:null)+'">śr. '+fmtMin(tm.length?mm/tm.length:null)+sm(pmm?Math.round(pc/pmm*60)+'/h':'')+'</td><td class="n">'+(sumOf(L,t=>num(t.points))??'–')+epTag(ep)+'</td><td class="n xt">'+fx(sumOf(L,rewXp))+'</td><td class="n xr">'+fx(sumOf(L,huntXp))+'</td><td class="n xh">'+fx(xmm?xm.reduce((x,t)=>x+totXp(t),0)/xmm*60:null)+'</td><td class="n">'+(bal.length?sgn(bal.reduce((x,t)=>x+t.an.bal,0)):'–')+'</td></tr>'+(open?L.map(t=>row(t,'sub')).join(''):'')};
   const days=[],dm={};gs.forEach(g=>{const d=g.l[0].date||'?';if(!dm[d]){dm[d]={d,gs:[],l:[]};days.push(dm[d])}dm[d].gs.push(g);dm[d].l.push(...g.l)});
   const NC=10;
   const dayRow=D=>{const L=D.l,open=openD.has(D.d),tm=L.reduce((x,t)=>x+(num(t.minutes)||0),0),b=L.filter(t=>t.an&&t.an.bal!=null);return '<tr class="dayrow'+(open?' open':'')+'" data-dk="'+esc(D.d)+'"><td colspan="'+NC+'"><button class="btn small icon" data-dtog="'+esc(D.d)+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button> <b>'+esc(D.d)+'</b><span class="dsum">'+L.length+' '+(L.length===1?'task':L.length<5?'taski':'tasków')+' · '+fmtMin(tm||null)+' · '+(sumOf(L,t=>num(t.points))||0)+' pkt'+(sumOf(L,epOf)!=null?' · <span class="epv">'+sumOf(L,epOf).toLocaleString('pl-PL')+' Elite pkt</span>':'')+(sumOf(L,totXp)!=null?' · exp '+fx(sumOf(L,totXp)):'')+(b.length?' · bilans '+sgn(b.reduce((x,t)=>x+t.an.bal,0)):'')+'</span></td></tr>'};

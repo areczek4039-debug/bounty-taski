@@ -29,6 +29,7 @@ h1{font-size:clamp(32px,5vw,46px);color:var(--gold)}h2{font-size:24px}h3{font-si
 .tali{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;background:#121518;border:1px solid #4d4128;border-radius:8px;padding:10px 16px}
 .tali .t{font-family:"Marcellus SC",Georgia,serif;color:var(--gold);font-size:15px;width:100%;display:flex;justify-content:space-between;align-items:center}
 .tali .it{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.tup{width:100%;border-top:1px solid #4d4128;padding-top:10px;display:grid;gap:6px}.tuphead{font-size:14px;color:var(--muted)}.tuphead b{color:var(--gold);font-size:17px}.tuphead b.minus{color:var(--bad)}.tuprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.tuprow .tn{min-width:110px;color:var(--muted);font-size:14px}.tuprow>b{min-width:62px;font-size:18px;font-weight:600}.tstep{font-size:13px;color:var(--muted);min-width:120px}.tcost{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-direction:row}.tcost input{width:80px;padding:4px 8px}
 .tali .it small{color:var(--muted);font-size:13px}.tali .it b{font-size:clamp(20px,3vw,26px);font-weight:600}
 .tali .pts b{color:#d8c79a}.tali .dmg b{color:#5fd36a}.tali .ll b{color:#e5544f}.tali .loot b{color:#e3b24a}.tali .best b{color:#6aa8ef}
 .tedit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
@@ -130,6 +131,7 @@ summary{cursor:pointer;color:var(--gold);min-height:32px}
   <div class="tali etali" id="etali" aria-label="Elite Bounty Points"></div>
   <form class="tedit" id="tedit" hidden novalidate>
     <label>Punkty sprzed dziennika<input id="ts" type="number" min="0" inputmode="numeric"></label>
+    <label>Bounty Points do wydania (teraz w grze)<input id="tbal" type="number" min="0" inputmode="numeric" placeholder="np. 340"></label>
     <label>Elite pkt sprzed dziennika<input id="tes" type="number" min="0" inputmode="numeric"></label>
     <label>Obrażenia %<input id="td" type="number" min="0" max="50" step="0.1" inputmode="decimal"></label>
     <label>Life leech %<input id="tl" type="number" min="0" max="50" step="0.1" inputmode="decimal"></label>
@@ -447,11 +449,24 @@ function route(){const hs=location.hash.slice(1),pg=$('#mpage');const name=hs.st
  else{pg.hidden=true;pg.innerHTML='';$('#home').hidden=false;$('#lists').hidden=false;document.title=TITLE}}
 const TITLE=document.title;
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-const pct=v=>(num(v)||0).toLocaleString('pl-PL',{maximumFractionDigits:1})+'%';
+const pct=v=>(num(v)||0).toLocaleString('pl-PL',{maximumFractionDigits:2})+'%';
+const TSTAT={dmg:['Add. damage',2.5,[[10,.5],[20,.25],[30,.1],[40,.05],[50,.05]],10,40],ll:['Life leech',2.5,[[10,.5],[20,.25],[30,.1],[40,.05],[50,.05]],10,40],loot:['Loot',2.5,[[10,.5],[20,.25],[30,.1],[40,.05],[50,.05]],10,40],best:['Bestiary ×2',5,[[20,1],[40,.5],[60,.25],[80,.1],[100,.1]],20,80]};
+let tupOpen=false;
+const r2=v=>Math.round(v*1000)/1000;
+function tCur(s){const v=num(tali[s]);return v!=null&&v>=TSTAT[s][1]?v:TSTAT[s][1]}
+function tStep(s,v){for(const [b,st] of TSTAT[s][2])if(v<b-1e-9)return st;return 0}
+function tLevel(s,v){let x=TSTAT[s][1],n=0;while(x<v-1e-9&&n<2000){x=r2(x+tStep(s,x));n++}return n}
+function tUps(){return Array.isArray(tali.ups)?tali.ups:[]}
+function tNextCost(s){const v=tCur(s),thr=TSTAT[s][3]-1e-9,mine=tUps().filter(u=>u.s===s),last=mine[mine.length-1];if(last&&last.real)return {c:last.cost+12,est:v>=thr&&!(last.from>=thr)};const n=tLevel(s,v)+1;return {c:5+12*(n-1),est:v>=TSTAT[s][3]-1e-9}}
+function tAvail(){if(num(tali.bal)==null)return null;const at=tali.balAt||0;return num(tali.bal)+tasks.filter(t=>(t.createdAt||0)>at).reduce((x,t)=>x+(num(t.points)||0),0)-tUps().filter(u=>(u.at||0)>at).reduce((x,u)=>x+(u.cost||0),0)}
+function tupHTML(){const av=tAvail();return '<div class="tup"><div class="tuphead">'+(av!=null?'Do wydania: <b class="'+(av<0?'minus':'')+'">'+av.toLocaleString('pl-PL')+' pkt</b>':'<span class="hint">Wpisz w „Ustaw”, ile Bounty Points masz teraz w grze – wtedy będę pilnował, na co cię stać.</span>')+'</div>'+
+ Object.keys(TSTAT).map(s=>{const v=tCur(s),st=tStep(s,v),nc=tNextCost(s),max=st===0,uncertainStep=v>=TSTAT[s][4]-1e-9,can=av==null||av>=nc.c;
+  return '<div class="tuprow"><span class="tn">'+TSTAT[s][0]+'</span><b>'+pct(v)+'</b>'+(max?'<span class="hint">maksimum</span>':'<span class="tstep">+'+st.toLocaleString('pl-PL')+(uncertainStep?'%?':'%')+' → '+pct(r2(v+st))+'</span><label class="tcost">koszt '+(nc.est?'~':'')+'<input type="number" min="0" inputmode="numeric" data-tcost="'+s+'" value="'+nc.c+'"></label><button class="btn small main" data-tup="'+s+'"'+(can?'':' title="Za mało punktów"')+'>+</button>')+(tUps().some(u=>u.s===s)?'<button class="btn small" data-tdown="'+s+'" title="Cofnij ostatnie ulepszenie">−</button>':'')+'</div>'}).join('')+
+ '<p class="hint" style="margin:6px 0 0">Koszt: pierwsze ulepszenie 5 pkt, każde kolejne +12. Do 10% (Bestiary do 20%) liczby są pewne; dalej to szacunek (~) – jeśli w grze koszt jest inny, wpisz go przed kliknięciem +, a kolejne policzą się od niego.</p></div>'}
 function renderTali(){const total=(num(tali.start)||0)+tasks.reduce((x,t)=>x+(num(t.points)||0),0),etot=(num(tali.estart)||0)+tasks.reduce((x,t)=>x+(num(t.ep)||0),0),ecnt=tasks.filter(t=>t.elite).length;
  $('#tali').innerHTML='<div class="t"><span>Bounty Talisman</span>'+(ro?'':'<button class="btn small" data-taliedit="1">Ustaw</button>')+'</div>'+
- [['pts','Total points',total.toLocaleString('pl-PL')],['dmg','Add. damage',pct(tali.dmg)],['ll','Life leech',pct(tali.ll)],['loot','Loot',pct(tali.loot)],['best','Bestiary ×2',pct(tali.best)]]
- .map(([c,l,v])=>'<div class="it '+c+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join('');
+ [['pts','Total points',total.toLocaleString('pl-PL')],['dmg','Add. damage',pct(tCur('dmg'))],['ll','Life leech',pct(tCur('ll'))],['loot','Loot',pct(tCur('loot'))],['best','Bestiary ×2',pct(tCur('best'))]]
+ .map(([c,l,v])=>'<div class="it '+c+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join('')+(ro?'':'<button class="btn small" data-tupt="1" style="margin-left:auto">'+(tupOpen?'Zamknij ulepszanie ▴':'Ulepsz talizman ▾')+'</button>')+(tupOpen&&!ro?tupHTML():'');
  renderElite(etot,ecnt)}
 function renderElite(etot,ecnt){const by={};DIFFS.slice(0,4).forEach(d=>by[d]=tasks.filter(t=>t.elite&&(t.diff||'')===d).reduce((x,t)=>x+(num(t.ep)||0),0));
  $('#etali').innerHTML='<div class="t"><span>Elite Bounty Points</span>'+(ro?'':'<button class="btn small" data-taliedit="1">Ustaw</button>')+'</div>'+
@@ -486,18 +501,22 @@ f.onsubmit=async e=>{e.preventDefault();const name=fm.value.trim();
  catch(err){$('#ferr').textContent=failMsg(err)}finally{$('#save').disabled=false}};
 $('#cancel').onclick=resetForm;
 $('#tcancel').onclick=()=>$('#tedit').hidden=true;
-$('#tedit').onsubmit=async e=>{e.preventDefault();if(!db||!writable)return;const body={start:num($('#ts').value)||0,estart:num($('#tes').value)||0,dmg:num($('#td').value)||0,ll:num($('#tl').value)||0,loot:num($('#tlo').value)||0,best:num($('#tb').value)||0};
+$('#tedit').onsubmit=async e=>{e.preventDefault();if(!db||!writable)return;const nb=num($('#tbal').value),body={...tali,start:num($('#ts').value)||0,estart:num($('#tes').value)||0,dmg:num($('#td').value)||0,ll:num($('#tl').value)||0,loot:num($('#tlo').value)||0,best:num($('#tb').value)||0};if(nb!=null&&nb!==tAvail()){body.bal=nb;body.balAt=Date.now()}if(nb==null){delete body.bal;delete body.balAt}delete body.id;
  try{await db.doc('settings/talisman').set(body);$('#tedit').hidden=true;toast('Talizman zapisany')}catch(err){toast(failMsg(err))}};
 
 document.addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;const dr=e.target.closest('tr.dayrow');if(dr){const k=dr.dataset.dk;openD.has(k)?openD.delete(k):openD.add(k);renderView();return}const tr=e.target.closest('tr.grp');if(!tr)return;const k=tr.dataset.gk;openG.has(k)?openG.delete(k):openG.add(k);renderView()});
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.open){open(t.dataset.open);return}
- if(t.dataset.taliedit){$('#ts').value=tali.start??'';$('#tes').value=tali.estart??'';$('#td').value=tali.dmg??'';$('#tl').value=tali.ll??'';$('#tlo').value=tali.loot??'';$('#tb').value=tali.best??'';$('#tedit').hidden=false;$('#ts').focus();return}
+ if(t.dataset.taliedit){$('#ts').value=tali.start??'';$('#tbal').value=tAvail()??'';$('#tes').value=tali.estart??'';$('#td').value=tali.dmg??'';$('#tl').value=tali.ll??'';$('#tlo').value=tali.loot??'';$('#tb').value=tali.best??'';$('#tedit').hidden=false;$('#ts').focus();return}
  if(t.dataset.back){location.hash='';return}
  if(t.dataset.new){if(location.hash)location.hash='';resetForm();fm.value=t.dataset.new;fillSpots();f.scrollIntoView({block:'start'});fmin.focus();return}
  if(t.dataset.dv!==undefined){dv=t.dataset.dv;try{localStorage.setItem('bt-dv',dv)}catch(_){}renderView();return}
  if(t.dataset.v){view=t.dataset.v;try{localStorage.setItem('bt-view',view)}catch(_){}renderView();return}
  if(t.dataset.sort){if(sortKey===t.dataset.sort)sortDir*=-1;else{sortKey=t.dataset.sort;sortDir=t.dataset.sort==='name'||t.dataset.sort==='avg'||t.dataset.sort==='best'||t.dataset.sort==='r'?1:-1}renderView();return}
+ if(t.dataset.tupt){tupOpen=!tupOpen;renderTali();return}
+ if(t.dataset.tup){if(!db||!writable)return;const s=t.dataset.tup,v=tCur(s),st=tStep(s,v);if(!st)return;const inp=document.querySelector('[data-tcost="'+s+'"]'),pred=tNextCost(s),c=num(inp&&inp.value)??pred.c;const av=tAvail();if(av!=null&&av<c){toast('Za mało punktów: masz '+av+', potrzeba '+c);return}
+  const ups=tUps().concat([{s,from:v,to:r2(v+st),cost:c,real:c!==pred.c||!pred.est,at:Date.now()}]);try{await db.doc('settings/talisman').set({...tali,[s]:r2(v+st),ups});toast(TSTAT[s][0]+': '+pct(r2(v+st))+' (−'+c+' pkt)')}catch(err){toast(failMsg(err))}return}
+ if(t.dataset.tdown){if(!db||!writable)return;const s=t.dataset.tdown,ups=tUps().slice();let i=-1;for(let k=ups.length-1;k>=0;k--)if(ups[k].s===s){i=k;break}if(i<0)return;const u=ups.splice(i,1)[0];try{await db.doc('settings/talisman').set({...tali,[s]:u.from,ups});toast('Cofnięto: '+TSTAT[s][0]+' '+pct(u.from)+' (+'+u.cost+' pkt)')}catch(err){toast(failMsg(err))}return}
  if(t.dataset.hd!==undefined){hdiff=t.dataset.hd;try{localStorage.setItem('bt-hdiff',hdiff)}catch(_){}renderView();return}
  if(t.dataset.dtog){openD.has(t.dataset.dtog)?openD.delete(t.dataset.dtog):openD.add(t.dataset.dtog);renderView();return}
  if(t.dataset.dall){if(t.dataset.dall==='1')tasks.forEach(x=>openD.add(x.date||'?'));else openD.clear();renderView();return}

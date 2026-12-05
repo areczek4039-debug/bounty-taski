@@ -79,7 +79,8 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 .panel>*,.grid>*{min-width:0}
 .stack td.act{width:1%;padding-right:4px}.stack td.act .actions{flex-wrap:nowrap;gap:4px}.btn.icon{padding:3px 9px;min-width:0;line-height:1.2}.btn.armed{background:var(--bad);border-color:var(--bad);color:#fff;white-space:nowrap}
 .stack td.nw{white-space:nowrap}
-table.hist{font-size:14px}table.hist th,table.hist td{padding:7px 8px}table.hist th{font-size:12.5px}small.sub2{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.3;margin-top:2px}table.hist .tag{font-size:11px;padding:1px 6px;margin-left:4px}table.hist td.act{padding-left:6px}
+table.hist{font-size:14px}table.hist th,table.hist td{padding:7px 8px}table.hist th{font-size:12.5px}span.epv{color:#c08bff;font-weight:600;white-space:nowrap;font-size:.92em}
+small.sub2{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.3;margin-top:2px}table.hist .tag{font-size:11px;padding:1px 6px;margin-left:4px}table.hist td.act{padding-left:6px}
 tr.dayrow td{background:#15191d;border-top:2px solid var(--gold2);cursor:pointer;padding:8px 12px}tr.dayrow b{color:var(--gold);font-weight:600;margin-right:12px}tr.dayrow .dsum{color:var(--muted);font-size:14px}@media(max-width:600px){.stack tr.dayrow td{padding-inline-start:12px}.stack tr.dayrow td::before{display:none}}
 tr.grp{background:var(--panel2);cursor:pointer}tr.grp .cnt{color:var(--gold);font-weight:600}tr.grp small.cnt{font-weight:500}tr.sub td{background:#1d2227;font-size:.93em}tr.sub td:nth-child(2){padding-left:22px}tr.sub td.act{border-left:3px solid var(--gold2)}
 table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -109,7 +110,8 @@ h3.dh{margin:20px 0 8px}#mpage{display:grid;gap:16px}#mpage .card h2{font-size:c
 .sadf{margin:-4px 0 0;font-size:13px;color:var(--muted);background:var(--panel2);border-left:3px solid var(--gold2);padding:6px 10px;border-radius:4px}.sadf b{color:var(--gold);font-weight:500}
 .sad{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:14px}.sad>div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px}.sad>div>b{color:var(--gold);font-weight:500}.sad dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;font-size:14px}.sad dt{color:var(--muted)}.sad dd{margin:0}
 .plus{color:var(--ok)}.minus{color:var(--bad)}
-.backup{display:grid;gap:8px}.backup textarea{font-size:13px}
+.backup{display:grid;gap:8px}.share .shopt{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted);display:grid;gap:8px}.share .shopt b{color:var(--ink)}.share .chk{flex-direction:row;align-items:center;gap:8px;font-size:14px}.share textarea{font-size:12px}
+.viewbar{background:#2a2140;border:1px solid #7a3fb8;border-radius:8px;padding:10px 14px;color:var(--ink);display:flex;flex-wrap:wrap;gap:10px;align-items:center}.viewbar b{color:#c08bff}.viewbar .btn{margin-left:auto}.backup textarea{font-size:13px}
 summary{cursor:pointer;color:var(--gold);min-height:32px}
 .ro #add,.ro [data-edit],.ro [data-del],.ro [data-new],.ro [data-savenotes]{display:none}
 .ro .grid{grid-template-columns:1fr}.ro .rate{pointer-events:none}
@@ -148,6 +150,19 @@ summary{cursor:pointer;color:var(--gold);min-height:32px}
     <textarea id="bk" rows="4" placeholder="Tu pojawi się kopia albo wklej swoją"></textarea>
     <div class="actions"><button class="btn small" type="button" id="bkcopy">Skopiuj moje dane</button><button class="btn small" type="button" id="bkload">Wczytaj z pola</button><span class="err" id="bkerr"></span></div>
   </details>
+  <details class="backup share" id="share"><summary>Pochwal się – pokaż swój dziennik komuś</summary>
+    <label>Twój nick (pokaże się u oglądającego)<input id="shnick" autocomplete="off" placeholder="np. Arek RP"></label>
+    <div class="shopt"><b>1. Obrazek z podsumowaniem</b> – najprostsze, wklejasz na Discorda czy Messengera.
+      <div class="actions"><button class="btn small main" type="button" id="shimg">Zrób obrazek</button><button class="btn small" type="button" id="shimgcopy" hidden>Kopiuj obrazek</button><button class="btn small" type="button" id="shimgdl" hidden>Pobierz PNG</button></div>
+      <canvas id="shcanvas" width="1000" height="600" hidden></canvas></div>
+    <div class="shopt"><b>2. Link do podglądu</b> – ktoś klika i widzi twoje taski, tabelki i talizman (tylko do oglądania, jego dane się nie zmieniają).
+      <label class="chk"><input type="checkbox" id="sh30"> tylko ostatnie 30 dni (krótszy link)</label>
+      <div class="actions"><button class="btn small main" type="button" id="shlink">Utwórz link</button></div>
+      <p class="hint" id="shlinkinfo"></p></div>
+    <div class="shopt"><b>3. Plik do podglądu</b> – gdy link jest za długi (np. na Discord). Ktoś otwiera dziennik i klika „Podejrzyj czyjś dziennik z pliku”.
+      <div class="actions"><button class="btn small" type="button" id="shfile">Pobierz plik do podglądu</button><label class="btn small" style="cursor:pointer">Podejrzyj czyjś dziennik z pliku<input type="file" id="shin" accept=".json,application/json" hidden></label></div></div>
+  </details>
+  <div class="viewbar" id="viewbar" hidden></div>
 </header>
 
 <main class="band grid" id="home">
@@ -199,7 +214,7 @@ summary{cursor:pointer;color:var(--gold);min-height:32px}
         <label>Punkty<input id="fp" type="number" min="0" inputmode="numeric"></label>
         <label id="feplab" hidden>Elite pkt<input id="fep" type="number" min="0" inputmode="numeric"></label>
       </div>
-      <label>Exp z nagrody taska (opcjonalnie)<input id="fxp" type="number" min="0" inputmode="numeric" placeholder="ile expa dała nagroda, np. 850000"></label>
+      <label>Exp z nagrody taska (opcjonalnie)<input id="fxp" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 3700, 3,7k albo 850k"></label>
       <p class="hint" id="xphint" style="margin:-4px 0 0;font-size:13px"></p>
       <label>Uwagi (opcjonalnie)<input id="fn" autocomplete="off" placeholder="np. dużo ludzi na respie"></label>
       <p class="pace" id="pace"></p>
@@ -265,12 +280,19 @@ const RANGE={Beginner:'50–100',Adept:'100–200',Expert:'200–400',Master:'30
 const TIERS=['S','A','B','C','D','F'];
 const slug=n=>String(n||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
 const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:null};
+function parseXp(v){if(v==null)return null;let s=String(v).trim().toLowerCase().replace(/\s| /g,'');if(!s)return null;let m=1;
+ if(s.endsWith('kk')){m=1e6;s=s.slice(0,-2)}else if(s.endsWith('k')){m=1e3;s=s.slice(0,-1)}
+ if(m===1&&/^\d{1,3}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');else s=s.replace(',','.');
+ let n=parseFloat(s);if(!Number.isFinite(n))return null;n=n*m;if(m===1&&n>0&&n<100)n=n*1000;return Math.round(n)}
+const fixXp=v=>{const n=num(v);return n!=null&&n>0&&n<100?n*1000:n};
 const fmtMin=m=>{if(m==null||isNaN(m))return '–';m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
 const SS_HOUR=10;
 const today=()=>new Date(Date.now()-SS_HOUR*3600e3).toLocaleDateString('sv-SE');
 let tali={},dv='Beginner',ro=false,db=null,tasks=[],mons={},editId=null,editCreated=null,view='hist',diff='Beginner',tier='Normal',ptsTouched=false,xpTouched=false,elite=false,epTouched=false,sortKey='n',sortDir=-1,toastT=null,writable=true;
 const f=$('#f'),fm=$('#fm'),fd=$('#fd'),fc=$('#fc'),fmin=$('#fmin'),fs=$('#fs'),fp=$('#fp'),fn=$('#fn'),fxp=$('#fxp'),fan=$('#fan'),fep=$('#fep');
 const EP={Beginner:1,Adept:10,Expert:30,Master:60};
+const epOf=t=>t.elite?(num(t.ep)??(EP[t.diff]?EP[t.diff]*(MULT[t.tier]||1):null)):null;
+const epTag=v=>v!=null?' <span class="epv">+'+v.toLocaleString('pl-PL')+' Elite</span>':'';
 try{elite=localStorage.getItem('bt-elite')==='1'}catch(e){}
 fd.value=today();
 try{view=localStorage.getItem('bt-view')||'hist';dv=localStorage.getItem('bt-dv')||'Beginner'}catch(e){}
@@ -288,11 +310,13 @@ const mexp=n=>{if(!n)return null;const v=MEXPL[String(n).trim().toLowerCase()];r
 const killXp=t=>{const e=mexp(t.monster),c=num(t.count);return e!=null&&c?e*c:null};
 const DEF_RATE={Master:1875};
 let rrCache={};
-function rewRate(d){if(d in rrCache)return rrCache[d];const v=tasks.filter(t=>(t.diff||'')===d&&num(t.xp)>0&&!t.xpEst&&num(t.count)>0).map(t=>t.xp/((MULT[t.tier]||1)*(t.elite?2:1)*t.count)).sort((a,b)=>a-b);return rrCache[d]=v.length?v[Math.floor(v.length/2)]:null}
-const rateFor=d=>rewRate(d)??DEF_RATE[d]??null;
-const rewEst=t=>{const r=rateFor(t.diff||''),c=num(t.count);return r&&c?Math.round(r*c*(MULT[t.tier]||1)*(t.elite?2:1)):null};
-const rewIsEst=t=>!(num(t.xp)!=null&&!t.xpEst);
-const rewXp=t=>num(t.xp)!=null&&!t.xpEst?num(t.xp):rewEst(t)??num(t.xp);
+function rateGrp(d,e){const k=d+'|'+e;if(k in rrCache)return rrCache[k];const v=tasks.filter(t=>(t.diff||'')===d&&!!t.elite===e&&num(t.xp)>0&&!t.xpEst&&num(t.count)>0).map(t=>fixXp(t.xp)/((MULT[t.tier]||1)*t.count)).sort((a,b)=>a-b);return rrCache[k]=v.length?v[Math.floor(v.length/2)]:null}
+function rewRate(d,e){e=!!e;const s=rateGrp(d,e);if(s!=null)return s;const o=rateGrp(d,!e);return o!=null?(e?o*2:o/2):null}
+const rateFor=(d,e)=>rewRate(d,e)??(DEF_RATE[d]!=null?DEF_RATE[d]*(e?2:1):null);
+const rateSrc=(d,e)=>rateGrp(d,!!e)!=null?'own':rateGrp(d,!e)!=null?'other':DEF_RATE[d]!=null?'def':null;
+const rewEst=t=>{const r=rateFor(t.diff||'',!!t.elite),c=num(t.count);return r&&c?Math.round(r*c*(MULT[t.tier]||1)):null};
+const rewIsEst=t=>!(fixXp(t.xp)!=null&&!t.xpEst);
+const rewXp=t=>fixXp(t.xp)!=null&&!t.xpEst?fixXp(t.xp):rewEst(t)??fixXp(t.xp);
 function anMob(a){if(!a||!a.kills)return null;let s=0,unk=[];for(const [n,c] of Object.entries(a.kills)){const e=mexp(n);if(e==null)unk.push(n);else s+=e*c}return {xp:s,unk}}
 function anRew(a){const m=anMob(a);if(!a||a.rawXp==null||!m||!m.xp)return null;const d=a.rawXp-m.xp;return d>Math.max(2000,m.xp*0.02)?d:null}
 const huntXp=t=>{const m=anMob(t.an);return m&&m.xp?m.xp:killXp(t)};
@@ -328,18 +352,18 @@ function sadHTML(n){const o=sadOf(n);if(!o)return '';let s='<h3>Dane z arkusza s
  return s+'</div>'}
 function sadForm(){const el=$('#sadf'),n=fm.value.trim(),l=sadLine(n,diff);el.innerHTML=l?'<b>sadlypg:</b> '+l:'';el.hidden=!l;const o=sadOf(n);fs.placeholder=o&&o.m&&(diff==='Expert'||diff==='Master')?o.m[3]:(o&&o.B&&o.B[3]&&o.B[3].find(s=>s[0]!=='?')?o.B[3].find(s=>s[0]!=='?')[0]:(o&&o.m?o.m[3]:'np. Vandura Rotworms Cave'))}
 function fx(n){if(n==null||isNaN(n))return '–';n=Math.round(n);if(Math.abs(n)>=1e6)return (n/1e6).toFixed(n>=1e7?1:2).replace('.',',')+'kk';if(Math.abs(n)>=1e4)return Math.round(n/1e3)+'k';return n.toLocaleString('pl-PL')}
-function estXp(){const own=rewRate(diff),r=rateFor(diff),c=num(fc.value);$('#xphint').textContent=r?(own?'Szacunek z twoich tasków '+diff:'Szacunek wg danych sadlypg (Master, EK 1300+)')+': ~'+Math.round(r).toLocaleString('pl-PL')+' expa za moba'+(tier!=='Normal'?' ×'+MULT[tier]:'')+(elite?' ×2 (Elite)':'')+(xpTouched?'':' – wpisane automatycznie, popraw, jeśli nagroda była inna'):'Brak danych dla '+diff+': wpisz exp z nagrody (widać go na tablicy przy tasku) przy jednym tasku, a potem będzie się liczył sam.';if(!xpTouched)fxp.value=r&&c?Math.round(r*c*(MULT[tier]||1)*(elite?2:1)):''}
+function estXp(){const r=rateFor(diff,elite),src=rateSrc(diff,elite),c=num(fc.value);$('#xphint').textContent=r?(src==='own'?'Szacunek z twoich tasków '+diff+(elite?' Elite':' (bez Elite)'):src==='other'?'Szacunek z twoich tasków '+diff+(elite?' bez Elite ×2':' Elite ÷2')+' – wpisz jeden prawdziwy, a będzie dokładniej':'Szacunek wg danych sadlypg (Master, EK 1300+)')+': ~'+Math.round(r).toLocaleString('pl-PL')+' expa za moba'+(tier!=='Normal'?' ×'+MULT[tier]:'')+(xpTouched?'':' – wpisane automatycznie, popraw, jeśli nagroda była inna'):'Brak danych dla '+diff+': wpisz exp z nagrody (widać go na tablicy przy tasku) przy jednym tasku, a potem będzie się liczył sam. Możesz pisać np. 3700 albo 3,7k.';if(!xpTouched)fxp.value=r&&c?Math.round(r*c*(MULT[tier]||1)):''}
 function preview(){estXp();sadForm();const p=num(fp.value)||0,m=num(fmin.value),c=num(fc.value);
  $('#pace').textContent=m&&c?c+' mobów w '+fmtMin(m)+' → '+Math.round(c/m*60)+' mobów/h ('+(c/m).toFixed(1).replace('.',',')+' na minutę)':'Wpisz ilość i czas, a pokażę tempo zabijania.';
  $('#pv').textContent='= '+p+' pkt'+(elite&&num(fep.value)?' + '+num(fep.value)+' Elite pkt':'')+' · zakres '+RANGE[diff]+' mobów'+(m?' · '+(p/m).toFixed(2).replace('.',',')+' pkt/min':'');
- const t={monster:fm.value.trim(),count:c,minutes:m,xp:num(fxp.value),an:curAn},e=mexp(t.monster),k=anMob(curAn)&&anMob(curAn).xp?anMob(curAn).xp:killXp(t),x=totXp(t),xh=xph(t);
+ const t={monster:fm.value.trim(),count:c,minutes:m,xp:parseXp(fxp.value),an:curAn},e=mexp(t.monster),k=anMob(curAn)&&anMob(curAn).xp?anMob(curAn).xp:killXp(t),x=totXp(t),xh=xph(t);
  $('#xpv').textContent=e==null?(t.xp?'Exp z nagrody: '+fx(t.xp):''):'Exp: '+(anMob(curAn)&&anMob(curAn).xp?'moby (raw) '+fx(k):k!=null?'moby '+fx(k)+' ('+c+' × '+e+')':e+' za moba')+(t.xp?' + nagroda '+fx(t.xp):'')+(x!=null&&(k!=null||t.xp)?' = '+fx(x):'')+(xh?' · '+fx(xh)+'/h':'')}
 $('#dseg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;diff=b.dataset.d;seg('data-d',diff);auto()};
 $('#tseg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tier=b.dataset.t;seg('data-t',tier);auto()}
 $('#eseg').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;elite=b.dataset.e==='1';try{localStorage.setItem('bt-elite',elite?'1':'0')}catch(_){}seg('data-e',elite?'1':'0');auto()};
 seg('data-e',elite?'1':'0');
 fep.oninput=()=>{epTouched=fep.value!=='';preview()};;
-fp.oninput=()=>{ptsTouched=true;preview()};fxp.oninput=()=>{xpTouched=fxp.value!=='';preview()};
+fp.oninput=()=>{ptsTouched=true;preview()};fxp.oninput=()=>{xpTouched=fxp.value!=='';preview();const v=parseXp(fxp.value);if(v!=null&&String(v)!==fxp.value.replace(/\s/g,''))$('#xphint').textContent='Zapiszę jako '+v.toLocaleString('pl-PL')+' expa.'};
 let curAn=null;
 function anFill(){curAn=parseAn(fan.value);anAll=false;if(curAn){if(curAn.min!=null)fmin.value=curAn.min;if(curAn.day)fd.value=curAn.day;
  const mk=fm.value.trim()?curAn.kills[canonName(fm.value.trim())]:null;if(mk){fc.value=mk;picks()}
@@ -408,15 +432,15 @@ function renderView(){document.querySelectorAll('[data-v]').forEach(b=>b.setAttr
  if(view==='hist'){const all=tasks.slice(),hopts=[['','Wszystkie'],['Beginner','Beginner'],['Adept','Adept'],['Expert','Expert'],['Master','Master']];const l=all.filter(t=>!hdiff||(t.diff||'')===hdiff).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
   const sm=v=>v?'<small class="sub2">'+v+'</small>':'';const tags=(tr,el)=>(tr&&tr!=='Normal'?' '+tierTag(tr):'')+(el?' <span class="tag t-Elite">E</span>':'');
   const xr=t=>(anMob(t.an)&&anMob(t.an).xp?'':(huntXp(t)!=null?'~':''))+fx(huntXp(t));
-  const row=(t,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td class="act"><div class="actions"><button class="btn small icon" title="Edytuj" aria-label="Edytuj" data-edit="'+esc(t.id)+'">✎</button><button class="btn small icon" title="Usuń" aria-label="Usuń" data-del="'+esc(t.id)+'">✕</button></div></td><td><button class="btn link" data-open="'+esc(t.monster)+'">'+esc(t.monster)+'</button>'+sm(esc(t.spot||''))+'</td><td>'+esc(t.diff||'–')+tags(t.tier,t.elite)+'</td><td class="n">'+esc(t.count??'–')+'</td><td class="n">'+fmtMin(num(t.minutes))+sm(pace(t)!=null?pace(t)+'/h':'')+'</td><td class="n">'+esc(t.points??'–')+sm(t.elite&&t.ep!=null?'+'+esc(t.ep)+' E':'')+'</td><td class="n">'+(rewIsEst(t)&&rewXp(t)!=null?'~':'')+fx(rewXp(t))+'</td><td class="n" title="'+(anMob(t.an)&&anMob(t.an).xp?'zabite moby z analizera × exp z Tibiopedii (raw)':'ilość × bazowy exp moba (raw)')+'">'+xr(t)+'</td><td class="n">'+fx(xph(t))+'</td><td class="n">'+(t.an&&t.an.bal!=null?sgn(t.an.bal):'–')+'</td></tr>';
+  const row=(t,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td class="act"><div class="actions"><button class="btn small icon" title="Edytuj" aria-label="Edytuj" data-edit="'+esc(t.id)+'">✎</button><button class="btn small icon" title="Usuń" aria-label="Usuń" data-del="'+esc(t.id)+'">✕</button></div></td><td><button class="btn link" data-open="'+esc(t.monster)+'">'+esc(t.monster)+'</button>'+sm(esc(t.spot||''))+'</td><td>'+esc(t.diff||'–')+tags(t.tier,t.elite)+'</td><td class="n">'+esc(t.count??'–')+'</td><td class="n">'+fmtMin(num(t.minutes))+sm(pace(t)!=null?pace(t)+'/h':'')+'</td><td class="n">'+esc(t.points??'–')+epTag(epOf(t))+'</td><td class="n">'+(rewIsEst(t)&&rewXp(t)!=null?'~':'')+fx(rewXp(t))+'</td><td class="n" title="'+(anMob(t.an)&&anMob(t.an).xp?'zabite moby z analizera × exp z Tibiopedii (raw)':'ilość × bazowy exp moba (raw)')+'">'+xr(t)+'</td><td class="n">'+fx(xph(t))+'</td><td class="n">'+(t.an&&t.an.bal!=null?sgn(t.an.bal):'–')+'</td></tr>';
   const gs=[],gm={};l.forEach(t=>{const k=(t.date||'')+'|'+slug(t.monster||'')+'|'+(t.diff||'');if(!gm[k]){gm[k]={k,l:[]};gs.push(gm[k])}gm[k].l.push(t)});
   const grow=g=>{const L=g.l,f=L[0],open=openG.has(g.k),tm=L.filter(t=>num(t.minutes)!=null),mm=tm.reduce((x,t)=>x+t.minutes,0),pk=tm.filter(t=>num(t.count)&&t.minutes>0),pc=pk.reduce((x,t)=>x+t.count,0),pmm=pk.reduce((x,t)=>x+t.minutes,0),
     xpt=sumOf(L,totXp),xm=L.filter(t=>totXp(t)!=null&&num(t.minutes)>0),xmm=xm.reduce((x,t)=>x+t.minutes,0),bal=L.filter(t=>t.an&&t.an.bal!=null),
     tiers={};L.forEach(t=>{const k=(t.tier||'')+(t.elite?' Elite':'');tiers[k]=(tiers[k]||0)+1}),spots=[...new Set(L.map(t=>t.spot).filter(Boolean))];
-   const ep=sumOf(L,t=>t.elite?num(t.ep):null);return '<tr class="grp'+(open?' open':'')+'" data-gk="'+esc(g.k)+'"><td class="act"><button class="btn small icon" data-g="'+esc(g.k)+'" title="'+(open?'Zwiń':'Pokaż wszystkie runy')+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button></td><td><button class="btn link" data-open="'+esc(f.monster)+'">'+esc(f.monster)+'</button> <span class="cnt">×'+L.length+'</span>'+sm(esc(spots.join(', ')))+'</td><td>'+esc(f.diff||'–')+Object.entries(tiers).map(([k,c])=>{const [tr,el]=k.split(' ');const tg=tags(tr,el);return tg?tg+(c>1?'<small class="cnt">×'+c+'</small>':''):''}).join('')+'</td><td class="n">'+(sumOf(L,t=>num(t.count))??'–')+'</td><td class="n" title="łącznie '+fmtMin(tm.length?mm:null)+'">śr. '+fmtMin(tm.length?mm/tm.length:null)+sm(pmm?Math.round(pc/pmm*60)+'/h':'')+'</td><td class="n">'+(sumOf(L,t=>num(t.points))??'–')+sm(ep!=null?'+'+ep+' E':'')+'</td><td class="n">'+fx(sumOf(L,rewXp))+'</td><td class="n">'+fx(sumOf(L,huntXp))+'</td><td class="n">'+fx(xmm?xm.reduce((x,t)=>x+totXp(t),0)/xmm*60:null)+'</td><td class="n">'+(bal.length?sgn(bal.reduce((x,t)=>x+t.an.bal,0)):'–')+'</td></tr>'+(open?L.map(t=>row(t,'sub')).join(''):'')};
+   const ep=sumOf(L,epOf);return '<tr class="grp'+(open?' open':'')+'" data-gk="'+esc(g.k)+'"><td class="act"><button class="btn small icon" data-g="'+esc(g.k)+'" title="'+(open?'Zwiń':'Pokaż wszystkie runy')+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button></td><td><button class="btn link" data-open="'+esc(f.monster)+'">'+esc(f.monster)+'</button> <span class="cnt">×'+L.length+'</span>'+sm(esc(spots.join(', ')))+'</td><td>'+esc(f.diff||'–')+Object.entries(tiers).map(([k,c])=>{const [tr,el]=k.split(' ');const tg=tags(tr,el);return tg?tg+(c>1?'<small class="cnt">×'+c+'</small>':''):''}).join('')+'</td><td class="n">'+(sumOf(L,t=>num(t.count))??'–')+'</td><td class="n" title="łącznie '+fmtMin(tm.length?mm:null)+'">śr. '+fmtMin(tm.length?mm/tm.length:null)+sm(pmm?Math.round(pc/pmm*60)+'/h':'')+'</td><td class="n">'+(sumOf(L,t=>num(t.points))??'–')+epTag(ep)+'</td><td class="n">'+fx(sumOf(L,rewXp))+'</td><td class="n">'+fx(sumOf(L,huntXp))+'</td><td class="n">'+fx(xmm?xm.reduce((x,t)=>x+totXp(t),0)/xmm*60:null)+'</td><td class="n">'+(bal.length?sgn(bal.reduce((x,t)=>x+t.an.bal,0)):'–')+'</td></tr>'+(open?L.map(t=>row(t,'sub')).join(''):'')};
   const days=[],dm={};gs.forEach(g=>{const d=g.l[0].date||'?';if(!dm[d]){dm[d]={d,gs:[],l:[]};days.push(dm[d])}dm[d].gs.push(g);dm[d].l.push(...g.l)});
   const NC=10;
-  const dayRow=D=>{const L=D.l,open=openD.has(D.d),tm=L.reduce((x,t)=>x+(num(t.minutes)||0),0),b=L.filter(t=>t.an&&t.an.bal!=null);return '<tr class="dayrow'+(open?' open':'')+'" data-dk="'+esc(D.d)+'"><td colspan="'+NC+'"><button class="btn small icon" data-dtog="'+esc(D.d)+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button> <b>'+esc(D.d)+'</b><span class="dsum">'+L.length+' '+(L.length===1?'task':L.length<5?'taski':'tasków')+' · '+fmtMin(tm||null)+' · '+(sumOf(L,t=>num(t.points))||0)+' pkt'+(sumOf(L,totXp)!=null?' · exp '+fx(sumOf(L,totXp)):'')+(b.length?' · bilans '+sgn(b.reduce((x,t)=>x+t.an.bal,0)):'')+'</span></td></tr>'};
+  const dayRow=D=>{const L=D.l,open=openD.has(D.d),tm=L.reduce((x,t)=>x+(num(t.minutes)||0),0),b=L.filter(t=>t.an&&t.an.bal!=null);return '<tr class="dayrow'+(open?' open':'')+'" data-dk="'+esc(D.d)+'"><td colspan="'+NC+'"><button class="btn small icon" data-dtog="'+esc(D.d)+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button> <b>'+esc(D.d)+'</b><span class="dsum">'+L.length+' '+(L.length===1?'task':L.length<5?'taski':'tasków')+' · '+fmtMin(tm||null)+' · '+(sumOf(L,t=>num(t.points))||0)+' pkt'+(sumOf(L,epOf)!=null?' · <span class="epv">'+sumOf(L,epOf).toLocaleString('pl-PL')+' Elite pkt</span>':'')+(sumOf(L,totXp)!=null?' · exp '+fx(sumOf(L,totXp)):'')+(b.length?' · bilans '+sgn(b.reduce((x,t)=>x+t.an.bal,0)):'')+'</span></td></tr>'};
   const fseg='<div class="seg" role="group" aria-label="Trudność" style="margin-bottom:10px">'+hopts.map(([k,lb])=>{const c=k?all.filter(t=>(t.diff||'')===k).length:all.length;return '<button type="button" data-hd="'+k+'" aria-pressed="'+(hdiff===k)+'">'+lb+' <span style="opacity:.7">'+c+'</span></button>'}).join('')+'</div><div class="actions" style="margin:-2px 0 8px"><button class="btn small" data-dall="1">Rozwiń wszystkie dni</button><button class="btn small" data-dall="0">Zwiń wszystkie</button></div>';
   el.innerHTML=fseg+(l.length?'<p class="hint" style="margin:0 0 8px">Taski są podzielone na dni – kliknij dzień, żeby go rozwinąć. Takie same taski z jednego dnia są zebrane w jeden wiersz ze średnim czasem – kliknij ▸, żeby zobaczyć wszystkie runy.</p>'+'<div class="scroll"><table class="stack hist"><thead><tr><th class="act"></th><th>Potwór / spot</th><th>Trudność</th><th class="n">Ilość</th><th class="n">Czas</th><th class="n">Pkt</th><th class="n" title="Exp z nagrody taska">Exp task</th><th class="n" title="Exp z mobów (raw)">Exp resp</th><th class="n">Exp/h</th><th class="n">Bilans</th></tr></thead><tbody>'+days.map(D=>dayRow(D)+(openD.has(D.d)?D.gs.map(g=>g.l.length>1?grow(g):row(g.l[0])).join(''):'')).join('')+'</tbody></table></div>':'<p class="empty">'+(all.length?'Brak tasków na tym poziomie trudności.':'Jeszcze nie ma tasków. Dodaj pierwszy w formularzu wyżej.')+'</p>');return}
  if(view==='mons'){const key={n:'c',name:'n',avg:'avg',best:'best',pts:'pts',r:'r',rate:'rate',xph:'xph',balh:'balh',bal:'bal'}[sortKey]||'c';
@@ -440,7 +464,7 @@ function renderView(){document.querySelectorAll('[data-v]').forEach(b=>b.setAttr
   const dayBal=l=>{const v=l.filter(t=>t.an&&t.an.bal!=null);return v.length?v.reduce((x,t)=>x+t.an.bal,0):null};
   const avgOf=f=>{const v=ds.map(d=>f(g[d])).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
   const sum='<div class="mini" style="margin:0 0 12px"><div><small>Śr. exp z tasków / dzień</small><b>'+fx(avgOf(dayRew))+'</b></div><div><small>Śr. exp z respa / dzień</small><b>'+fx(avgOf(dayHunt))+'</b></div><div><small>Śr. exp razem / dzień</small><b>'+fx(avgOf(dayXp))+'</b></div><div><small>Śr. bilans / dzień</small><b>'+(avgOf(dayBal)!=null?sgn(avgOf(dayBal)):'–')+'</b></div><div><small>Śr. czas / dzień</small><b>'+fmtMin(avgOf(l=>{const t=l.filter(x=>num(x.minutes)!=null);return t.length?t.reduce((x,y)=>x+y.minutes,0):null}))+'</b></div><div><small>Beginner: śr. czas taska</small><b>'+fmtMin(begAvg(tasks))+'</b></div><div><small>Adept–Master: czas na 300 mobów</small><b>'+fmtMin(per300(tasks))+'</b></div></div>';
-  el.innerHTML=ds.length?'<p class="hint" style="margin:0 0 10px">Dzień liczony jak w Tibii: od server save o 10:00 do server save następnego dnia. Czas Beginnerów to średnia na task; przy Adept–Master liczę czas na 300 mobów, żeby taski po 600 sztuk nie zawyżały średniej. Bilans liczy się tylko z tasków z wklejonym analizerem. Exp z respa to raw exp z mobów: zabite moby × exp z Tibiopedii (z analizera wszystkie zabite moby, bez niego tylko moby z taska), bez staminy, boostów i preya. „~” w tabelach oznacza szacunek.</p>'+sum+'<div class="scroll"><table class="stack"><thead><tr><th>Dzień</th><th class="n">Taski</th><th class="n">Czas</th><th class="n">Punkty</th><th class="n">Exp z tasków</th><th class="n">Exp z respa</th><th class="n">Exp razem</th><th class="n">Bilans</th><th class="n">Beginner: śr. czas</th><th class="n">Adept–Master: / 300 mobów</th><th>Potwory</th></tr></thead><tbody>'+ds.map(d=>{const l=g[d],tm=l.filter(t=>num(t.minutes)!=null),m=tm.reduce((x,t)=>x+t.minutes,0),b=dayBal(l);return '<tr><td>'+esc(d)+'</td><td class="n">'+l.length+'</td><td class="n">'+fmtMin(tm.length?m:null)+'</td><td class="n">'+l.reduce((x,t)=>x+(num(t.points)||0),0)+'</td><td class="n">'+fx(dayRew(l))+'</td><td class="n">'+fx(dayHunt(l))+'</td><td class="n">'+fx(dayXp(l))+'</td><td class="n">'+(b!=null?sgn(b):'–')+'</td><td class="n">'+fmtMin(begAvg(l))+'</td><td class="n">'+fmtMin(per300(l))+'</td><td>'+monSum(l)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">Brak dni z taskami.</p>';return}
+  el.innerHTML=ds.length?'<p class="hint" style="margin:0 0 10px">Dzień liczony jak w Tibii: od server save o 10:00 do server save następnego dnia. Czas Beginnerów to średnia na task; przy Adept–Master liczę czas na 300 mobów, żeby taski po 600 sztuk nie zawyżały średniej. Bilans liczy się tylko z tasków z wklejonym analizerem. Exp z respa to raw exp z mobów: zabite moby × exp z Tibiopedii (z analizera wszystkie zabite moby, bez niego tylko moby z taska), bez staminy, boostów i preya. „~” w tabelach oznacza szacunek.</p>'+sum+'<div class="scroll"><table class="stack"><thead><tr><th>Dzień</th><th class="n">Taski</th><th class="n">Czas</th><th class="n">Punkty</th><th class="n">Elite pkt</th><th class="n">Exp z tasków</th><th class="n">Exp z respa</th><th class="n">Exp razem</th><th class="n">Bilans</th><th class="n">Beginner: śr. czas</th><th class="n">Adept–Master: / 300 mobów</th><th>Potwory</th></tr></thead><tbody>'+ds.map(d=>{const l=g[d],tm=l.filter(t=>num(t.minutes)!=null),m=tm.reduce((x,t)=>x+t.minutes,0),b=dayBal(l);return '<tr><td>'+esc(d)+'</td><td class="n">'+l.length+'</td><td class="n">'+fmtMin(tm.length?m:null)+'</td><td class="n">'+l.reduce((x,t)=>x+(num(t.points)||0),0)+'</td><td class="n">'+(sumOf(l,epOf)??'–')+'</td><td class="n">'+fx(dayRew(l))+'</td><td class="n">'+fx(dayHunt(l))+'</td><td class="n">'+fx(dayXp(l))+'</td><td class="n">'+(b!=null?sgn(b):'–')+'</td><td class="n">'+fmtMin(begAvg(l))+'</td><td class="n">'+fmtMin(per300(l))+'</td><td>'+monSum(l)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">Brak dni z taskami.</p>';return}
  const by={};names().forEach(n=>{const r=(mons[slug(n)]||{}).rating||'–';(by[r]=by[r]||[]).push(n)});
  el.innerHTML=[...TIERS,'–'].map(t=>'<div class="tier-row"><div class="big" style="background:'+(t==='–'?'var(--panel2);color:var(--muted)':'var(--'+t+')')+'">'+t+'</div><div class="chips">'+((by[t]||[]).map(n=>'<button class="chip" data-open="'+esc(n)+'">'+esc(n)+'</button>').join('')||'<span class="hint">'+(t==='–'?'Wszystkie ocenione':'Brak')+'</span>')+'</div></div>').join('')}
 
@@ -463,12 +487,12 @@ function tupHTML(){const av=tAvail();return '<div class="tup"><div class="tuphea
  Object.keys(TSTAT).map(s=>{const v=tCur(s),st=tStep(s,v),nc=tNextCost(s),max=st===0,uncertainStep=v>=TSTAT[s][4]-1e-9,can=av==null||av>=nc.c;
   return '<div class="tuprow"><span class="tn">'+TSTAT[s][0]+'</span><b>'+pct(v)+'</b>'+(max?'<span class="hint">maksimum</span>':'<span class="tstep">+'+st.toLocaleString('pl-PL')+(uncertainStep?'%?':'%')+' → '+pct(r2(v+st))+'</span><label class="tcost">koszt '+(nc.est?'~':'')+'<input type="number" min="0" inputmode="numeric" data-tcost="'+s+'" value="'+nc.c+'"></label><button class="btn small main" data-tup="'+s+'"'+(can?'':' title="Za mało punktów"')+'>+</button>')+(tUps().some(u=>u.s===s)?'<button class="btn small" data-tdown="'+s+'" title="Cofnij ostatnie ulepszenie">−</button>':'')+'</div>'}).join('')+
  '<p class="hint" style="margin:6px 0 0">Koszt: pierwsze ulepszenie 5 pkt, każde kolejne +12. Do 10% (Bestiary do 20%) liczby są pewne; dalej to szacunek (~) – jeśli w grze koszt jest inny, wpisz go przed kliknięciem +, a kolejne policzą się od niego.</p></div>'}
-function renderTali(){const total=(num(tali.start)||0)+tasks.reduce((x,t)=>x+(num(t.points)||0),0),etot=(num(tali.estart)||0)+tasks.reduce((x,t)=>x+(num(t.ep)||0),0),ecnt=tasks.filter(t=>t.elite).length;
+function renderTali(){const total=(num(tali.start)||0)+tasks.reduce((x,t)=>x+(num(t.points)||0),0),etot=(num(tali.estart)||0)+tasks.reduce((x,t)=>x+(epOf(t)||0),0),ecnt=tasks.filter(t=>t.elite).length;
  $('#tali').innerHTML='<div class="t"><span>Bounty Talisman</span>'+(ro?'':'<button class="btn small" data-taliedit="1">Ustaw</button>')+'</div>'+
  [['pts','Total points',total.toLocaleString('pl-PL')],['dmg','Add. damage',pct(tCur('dmg'))],['ll','Life leech',pct(tCur('ll'))],['loot','Loot',pct(tCur('loot'))],['best','Bestiary ×2',pct(tCur('best'))]]
  .map(([c,l,v])=>'<div class="it '+c+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join('')+(ro?'':'<button class="btn small" data-tupt="1" style="margin-left:auto">'+(tupOpen?'Zamknij ulepszanie ▴':'Ulepsz talizman ▾')+'</button>')+(tupOpen&&!ro?tupHTML():'');
  renderElite(etot,ecnt)}
-function renderElite(etot,ecnt){const by={};DIFFS.slice(0,4).forEach(d=>by[d]=tasks.filter(t=>t.elite&&(t.diff||'')===d).reduce((x,t)=>x+(num(t.ep)||0),0));
+function renderElite(etot,ecnt){const by={};DIFFS.slice(0,4).forEach(d=>by[d]=tasks.filter(t=>t.elite&&(t.diff||'')===d).reduce((x,t)=>x+(epOf(t)||0),0));
  $('#etali').innerHTML='<div class="t"><span>Elite Bounty Points</span>'+(ro?'':'<button class="btn small" data-taliedit="1">Ustaw</button>')+'</div>'+
  [['ep','Total points',etot.toLocaleString('pl-PL')],['n','Elite tasków',ecnt]].concat(DIFFS.slice(0,4).filter(d=>by[d]).map(d=>['d',d,by[d].toLocaleString('pl-PL')])).map(([c,l,v])=>'<div class="it '+c+'"><small>'+l+'</small><b>'+esc(v)+'</b></div>').join('')+
  '<div class="ebar">'+[[1000,'Limit rerolli 10 → 20'],[2500,'Talizman na Weekly Taski']].map(([g,l])=>'<div>'+l+': '+Math.min(etot,g).toLocaleString('pl-PL')+' / '+g.toLocaleString('pl-PL')+(etot>=g?' ✓ stać cię':'')+'<i><span style="width:'+Math.min(100,etot/g*100)+'%"></span></i></div>').join('')+'</div>'}
@@ -495,7 +519,7 @@ f.onsubmit=async e=>{e.preventDefault();const name=fm.value.trim();
  if(!fd.value){$('#ferr').textContent='Wybierz datę.';fd.focus();return}
  if(!db||!writable){$('#ferr').textContent='Baza niedostępna – nie da się zapisać.';return}
  const canon=names().find(n=>n.toLowerCase()===name.toLowerCase())||Object.keys(MONCLS).find(n=>n.toLowerCase()===name.toLowerCase())||name;
- const data={date:fd.value,monster:canon,diff,tier,count:num(fc.value),minutes:num(fmin.value),spot:fs.value.trim(),points:num(fp.value),elite,ep:elite?num(fep.value):null,xp:num(fxp.value),xpEst:!xpTouched&&fxp.value!=='',an:curAn||null,anRaw:curAn?fan.value.slice(0,8000):'',notes:fn.value.trim(),updatedAt:Date.now(),createdAt:editCreated||Date.now()};
+ const data={date:fd.value,monster:canon,diff,tier,count:num(fc.value),minutes:num(fmin.value),spot:fs.value.trim(),points:num(fp.value),elite,ep:elite?num(fep.value):null,xp:parseXp(fxp.value),xpEst:!xpTouched&&fxp.value!=='',an:curAn||null,anRaw:curAn?fan.value.slice(0,8000):'',notes:fn.value.trim(),updatedAt:Date.now(),createdAt:editCreated||Date.now()};
  $('#save').disabled=true;
  try{if(editId)await db.collection('tasks').doc(editId).set(data);else await db.collection('tasks').add(data);await ensureMon(canon);toast(editId?'Zapisano zmiany':'Task zapisany: '+canon);resetForm();$('#ferr').textContent=''}
  catch(err){$('#ferr').textContent=failMsg(err)}finally{$('#save').disabled=false}};
@@ -539,10 +563,11 @@ $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=$('#q')
 
 seg('data-d',diff);seg('data-t',tier);auto();render();
 const KEY='bounty-taski-v1';let store={};
-try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+const VIEW=location.hash.startsWith('#s=')?'link':location.hash==='#v'?'file':null;
+if(!VIEW){try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}}
 const fix=()=>{['tasks','monsters','settings'].forEach(k=>{if(!store[k]||typeof store[k]!=='object')store[k]={}})};fix();
 const subs=[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){status('Przeglądarka nie pozwala zapisywać danych – użyj kopii zapasowej.');return false}};
+const save=()=>{if(VIEW)return true;try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){status('Przeglądarka nie pozwala zapisywać danych – użyj kopii zapasowej.');return false}};
 const notify=()=>subs.forEach(f=>f());
 const LDB={collection(c){return{
   add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);store[c][id]=d;save();notify()},
@@ -553,8 +578,8 @@ const LDB={collection(c){return{
   update:async d=>{store[c][id]={...(store[c][id]||{}),...d};save();notify()},
   delete:async()=>{delete store[c][id];save();notify()},
   onSnapshot(cb){const f=()=>cb({exists:!!store[c][id],data:()=>store[c][id]});subs.push(f);f();return()=>{}}}}};
-db=LDB;writable=true;
-db.collection('tasks').onSnapshot(s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));render();status(tasks.length?'Dane zapisane w tej przeglądarce.':'Pusty dziennik – dodaj pierwszy task. Dane zapisują się w tej przeglądarce.')});
+db=LDB;writable=!VIEW;
+db.collection('tasks').onSnapshot(s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()}));render();if(!VIEW)status(tasks.length?'Dane zapisane w tej przeglądarce.':'Pusty dziennik – dodaj pierwszy task. Dane zapisują się w tej przeglądarce.')});
 db.doc('settings/talisman').onSnapshot(s=>{tali=s.exists?s.data():{};renderTali()});
 db.collection('monsters').onSnapshot(s=>{mons={};s.docs.forEach(d=>mons[d.id]=d.data());render()});
 $('#bkcopy').onclick=async()=>{const txt=JSON.stringify(store);$('#bk').value=txt;$('#bkerr').textContent='';try{await navigator.clipboard.writeText(txt);toast('Skopiowano dane do schowka')}catch(e){$('#bk').select();toast('Zaznaczyłem dane – skopiuj Ctrl+C')}};
@@ -570,6 +595,47 @@ $('#bkload').onclick=()=>{let d;try{d=JSON.parse($('#bk').value)}catch(e){$('#bk
  if(!d||typeof d!=='object'||!d.tasks){$('#bkerr').textContent='To nie jest poprawna kopia.';return}
  const old=JSON.stringify(store);store=d;fix();save();notify();$('#bkerr').textContent='';
  toast('Wczytano kopię: '+Object.keys(store.tasks).length+' tasków',()=>{store=JSON.parse(old);fix();save();notify()})};
+/* ---------- Pochwal się ---------- */
+const b64u={enc:u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}};
+const canZ=typeof CompressionStream!=='undefined';
+async function zip(str){const u=new TextEncoder().encode(str);if(!canZ)return 'j'+b64u.enc(u);const cs=new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u.enc(new Uint8Array(await new Response(cs).arrayBuffer()))}
+async function unzip(t){const k=t[0],u=b64u.dec(t.slice(1));if(k==='j')return new TextDecoder().decode(u);const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text()}
+let NICK='';try{NICK=localStorage.getItem('bt-nick')||''}catch(e){}
+$('#shnick').value=NICK;$('#shnick').oninput=e=>{NICK=e.target.value.trim();try{localStorage.setItem('bt-nick',NICK)}catch(_){}};
+function snap(last30){const cut=last30?new Date(Date.now()-30*864e5).toLocaleDateString('sv-SE'):'';const t={};
+ Object.entries(store.tasks).forEach(([id,x])=>{if(cut&&(x.date||'')<cut)return;const c={...x};delete c.anRaw;delete c.notes;if(c.an){c.an={bal:c.an.bal,min:c.an.min,rawXp:c.an.rawXp,xp:c.an.xp,killsAll:c.an.killsAll,kills:c.an.kills}}t[id]=c});
+ return {v:1,nick:NICK||'Anonim',at:Date.now(),tasks:t,settings:{talisman:store.settings.talisman||{}},monsters:{}}}
+$('#shlink').onclick=async()=>{const d=snap($('#sh30').checked),z=await zip(JSON.stringify(d)),url=location.origin+location.pathname+'#s='+z;
+ let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+ $('#shlinkinfo').innerHTML=(ok?'Skopiowano link do schowka. ':'')+'Długość: '+url.length.toLocaleString('pl-PL')+' znaków ('+Object.keys(d.tasks).length+' tasków).'+(url.length>1900?' <b>Za długi na wiadomość na Discordzie</b> – '+($('#sh30').checked?'wyślij tam plik albo obrazek.':'zaznacz „ostatnie 30 dni”, wyślij plik albo obrazek.')+' Na Messengerze czy WhatsAppie zadziała.':' Pasuje też na Discorda.')+(ok?'':'<br><textarea rows="3" readonly>'+esc(url)+'</textarea>')};
+$('#shfile').onclick=()=>{const d=snap(false);const blob=new Blob([JSON.stringify(d)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dziennik-'+(NICK||'bounty').replace(/[^\w-]+/g,'_')+'-podglad.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Pobrano plik do podglądu – wyślij go komuś')};
+$('#shin').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();e.target.value='';let d;try{d=JSON.parse(txt)}catch(_){toast('To nie jest plik dziennika');return}if(!d||!d.tasks){toast('To nie jest plik dziennika');return}
+ try{sessionStorage.setItem('bt-view',txt)}catch(_){toast('Plik za duży do podglądu');return}location.hash='#v';location.reload()};
+/* obrazek */
+function card(){const cv=$('#shcanvas'),g=cv.getContext('2d'),W=1000,H=600;g.fillStyle='#0f1215';g.fillRect(0,0,W,H);g.strokeStyle='#8a7442';g.lineWidth=2;g.strokeRect(10,10,W-20,H-20);
+ const T=Object.values(store.tasks),gold='#e3b341',mut='#9aa4ad',ink='#e8e2d4';
+ const tm=T.reduce((x,t)=>x+(num(t.minutes)||0),0),pts=T.reduce((x,t)=>x+(num(t.points)||0),0),days=new Set(T.map(t=>t.date)).size,rew=sumOf(T,rewXp),hunt=sumOf(T,huntXp),bl=T.filter(t=>t.an&&t.an.bal!=null).reduce((x,t)=>x+t.an.bal,0),ep=sumOf(T,epOf);
+ g.fillStyle=gold;g.font='600 34px Georgia,serif';g.fillText((NICK||'Mój')+' – Bounty Taski',40,66);g.fillStyle=mut;g.font='16px system-ui,sans-serif';g.fillText('stan na '+new Date().toLocaleDateString('pl-PL'),40,92);
+ const box=(x,y,l,v,c)=>{g.fillStyle='#1a1f24';g.fillRect(x,y,220,84);g.fillStyle=mut;g.font='15px system-ui,sans-serif';g.fillText(l,x+14,y+26);g.fillStyle=c||ink;g.font='600 30px system-ui,sans-serif';g.fillText(String(v),x+14,y+66)};
+ const hm=tm>=60?Math.floor(tm/60)+'h '+String(Math.round(tm%60)).padStart(2,'0')+'m':Math.round(tm)+' min';
+ box(40,115,'Taski',T.length);box(275,115,'Czas łącznie',hm);box(510,115,'Bounty Points',pts.toLocaleString('pl-PL'),gold);box(745,115,'Dni z taskami',days);
+ box(40,215,'Exp z tasków',fx(rew));box(275,215,'Exp z respa',fx(hunt));box(510,215,'Elite pkt',ep!=null?ep.toLocaleString('pl-PL'):'0','#c08bff');box(745,215,'Bilans',(bl>=0?'+':'−')+fx(Math.abs(bl)),bl>=0?'#5fbf6f':'#e06c6c');
+ g.fillStyle=gold;g.font='600 20px Georgia,serif';g.fillText('Bounty Talisman',40,345);
+ [['Damage','dmg','#5fbf6f'],['Life leech','ll','#e06c6c'],['Loot','loot',gold],['Bestiary ×2','best','#6fa8dc']].forEach(([l,k,c],i)=>{const x=40+i*235;g.fillStyle=mut;g.font='15px system-ui,sans-serif';g.fillText(l,x,375);g.fillStyle=c;g.font='600 30px system-ui,sans-serif';g.fillText(pct(tCur(k)),x,410)});
+ const by={};T.forEach(t=>{const k=t.monster||'?';(by[k]=by[k]||[]).push(t)});const top=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).slice(0,5);
+ g.fillStyle=gold;g.font='600 20px Georgia,serif';g.fillText('Najczęstsze taski',40,460);
+ top.forEach(([n,l],i)=>{const y=490+i*22,tt=l.filter(t=>num(t.minutes)!=null),b=tt.length?Math.min(...tt.map(t=>t.minutes)):null;g.fillStyle=ink;g.font='16px system-ui,sans-serif';g.fillText(n+'  ×'+l.length,40,y);g.fillStyle=mut;g.fillText(b!=null?'najlepszy: '+fmtMin(b):'',330,y)});
+ g.fillStyle=mut;g.font='13px system-ui,sans-serif';g.fillText('Dziennik Bounty Tasków',W-200,H-28);return cv}
+$('#shimg').onclick=()=>{const cv=card();cv.hidden=false;cv.style.width='100%';cv.style.height='auto';cv.style.borderRadius='8px';$('#shimgcopy').hidden=!(navigator.clipboard&&window.ClipboardItem);$('#shimgdl').hidden=false};
+$('#shimgdl').onclick=()=>{const a=document.createElement('a');a.href=$('#shcanvas').toDataURL('image/png');a.download='bounty-taski-'+(NICK||'podsumowanie').replace(/[^\w-]+/g,'_')+'.png';a.click()};
+$('#shimgcopy').onclick=()=>{$('#shcanvas').toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Skopiowano obrazek – wklej go Ctrl+V')}catch(e){toast('Nie udało się skopiować – użyj „Pobierz PNG”')}})};
+/* tryb podglądu */
+if(VIEW){ro=true;document.documentElement.classList.add('ro');document.querySelectorAll('.backup').forEach(x=>x.hidden=true);
+ (async()=>{let d=null;try{d=JSON.parse(VIEW==='link'?await unzip(location.hash.slice(3)):sessionStorage.getItem('bt-view'))}catch(e){}
+  if(!d||!d.tasks){status('Nie udało się otworzyć podglądu – link jest uszkodzony albo niepełny.');return}
+  store={tasks:d.tasks,monsters:d.monsters||{},settings:d.settings||{}};fix();
+  const vb=$('#viewbar');vb.hidden=false;vb.innerHTML='Oglądasz dziennik: <b>'+esc(d.nick||'Anonim')+'</b> · stan z '+(d.at?new Date(d.at).toLocaleDateString('pl-PL'):'?')+' · tylko do oglądania <a class="btn small" href="'+location.pathname+'">Wróć do swojego dziennika</a>';
+  $('h1').textContent='Dziennik: '+(d.nick||'Anonim');status('Podgląd cudzego dziennika – twoje dane są bezpieczne.');notify()})()}
 }
 </script>
 </body>
